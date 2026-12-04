@@ -91,6 +91,39 @@ const html = `<!DOCTYPE html>
       color: var(--text-body);
     }
 
+    /* Newsletter promo */
+    .lc-promo {
+      max-width: 640px;
+      margin: 28px auto 0;
+      padding: 24px 28px;
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-left: 3px solid var(--accent-cyan);
+      border-radius: 10px;
+      text-align: left;
+    }
+
+    .lc-promo p {
+      margin: 0;
+      font-size: 1rem;
+      line-height: 1.65;
+      color: var(--text-body);
+    }
+
+    .lc-promo-cta {
+      display: inline-block;
+      margin-top: 14px;
+      font-weight: 600;
+      color: var(--accent-cyan);
+      text-decoration: none;
+      transition: opacity var(--transition-fast);
+    }
+
+    .lc-promo-cta:hover {
+      opacity: 0.75;
+      text-decoration: underline;
+    }
+
     /* Tabs */
     .tabs-container {
       padding: 0 0 80px;
@@ -403,6 +436,10 @@ const html = `<!DOCTYPE html>
         padding: 80px 0 40px;
       }
 
+      .lc-promo {
+        padding: 20px;
+      }
+
       .tabs-nav {
         gap: 0;
       }
@@ -481,6 +518,10 @@ const html = `<!DOCTYPE html>
         <span class="section-tag fade-in">infoFluency</span>
         <h1 class="fade-in">The Learning Center</h1>
         <p class="hero-desc fade-in">Practical intelligence for companies and investors navigating data, reporting, and operations.</p>
+        <div class="lc-promo fade-in">
+          <p>Get our weekly Alpha Layer newsletters about data foundations for PE value creation. We share practical breakdowns on data, automation and AI for operating partners, portfolio CFOs and the teams building roll-ups.</p>
+          <a class="lc-promo-cta" href="https://infofluencydatasolutions.kit.com/bdcfd38488" target="_blank" rel="noopener">Subscribe to The Alpha Layer</a>
+        </div>
       </div>
     </section>
 
