@@ -522,6 +522,7 @@ const html = `<!DOCTYPE html>
             <button class="filter-pill" data-filter="kpi-tracking" aria-pressed="false">KPI Tracking</button>
             <button class="filter-pill" data-filter="data-automation" aria-pressed="false">Data Automation</button>
             <button class="filter-pill" data-filter="build-vs-buy" aria-pressed="false">Build vs. Buy</button>
+            <button class="filter-pill" data-filter="referral-partners" aria-pressed="false">Referral Partners</button>
           </div>
 
           <!-- Articles Grid -->
