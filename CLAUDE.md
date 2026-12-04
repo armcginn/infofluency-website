@@ -12,6 +12,8 @@ The infoFluency marketing site: hand-authored static HTML deployed to Cloudflare
 npx wrangler dev      # local preview at the same URL shapes as production
 npx wrangler deploy   # deploy (wrangler.jsonc serves ./ as static assets)
 node build-learning-center.js   # regenerate learning-center.html from content/learning-center.json
+node build-alpha-layer.js       # pull new Alpha Layer editions from Kit into articles/ + the JSON
+node build-alpha-layer.js --dry-run   # same, without writing anything
 ```
 
 ## Architecture
@@ -27,7 +29,16 @@ Always build from the existing custom properties (`var(--accent-cyan)`, `var(--b
 
 **`js/main.js`** is the only shared script: mobile hamburger, nav dropdown toggles, mobile CTA visibility, `IntersectionObserver` fade-ins for `.fade-in`, and nav background on scroll. Page-specific behavior goes in an inline `<script>` at the bottom of that page. `demo.html` is the exception — it pulls Chart.js 4.4.0 from jsDelivr and holds a large inline dashboard simulation.
 
-**`learning-center.html` is generated.** Do not hand-edit it; it will be overwritten. Add or change entries in `content/learning-center.json` (`articles[]`, `caseStudies[]`), edit page markup/styles inside the template string in `build-learning-center.js`, then re-run the build. The `caseStudies` array is currently empty — case-study content ships as articles.
+**`learning-center.html` is generated.** Do not hand-edit it; it will be overwritten. Add or change entries in `content/learning-center.json` (`articles[]`, `caseStudies[]`), edit page markup/styles inside the template string in `build-learning-center.js`, then re-run the build. The template string is the single source of truth for the page chrome (head, nav, footer, filter pills); it was re-synced from the deployed page in Dec 2026 after hand-edits had drifted from it, so hand-editing `learning-center.html` again just means the next build silently reverts the change.
+
+**The Alpha Layer newsletter archive is generated.** `build-alpha-layer.js` scrapes the public Kit
+page (`https://infofluencydatasolutions.kit.com/`), finds editions whose `sourceUrl` is not already in
+`content/learning-center.json`, renders each from `articles/_template.html` into
+`articles/alpha-layer-<kit-slug>.html`, and prepends a `category: "alpha-layer"` entry. It is
+idempotent, so re-running it only picks up what is new. Always run `node build-learning-center.js`
+afterwards. Do not hand-edit the `alpha-layer-*.html` pages; change the generator instead.
+`.github/workflows/alpha-layer-weekly.yml` runs both builders every Thursday, commits, and deploys.
+It needs the `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID` repo secrets to deploy.
 
 **Articles** live in `articles/` as full standalone pages. Copy `articles/_template.html` (placeholders: `ARTICLE_TITLE`, `ARTICLE_DESCRIPTION`) and add a matching entry to `content/learning-center.json` + rebuild, or the article won't be linked anywhere.
 

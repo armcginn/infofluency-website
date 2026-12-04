@@ -1,0 +1,60 @@
+name: Publish The Alpha Layer
+
+# Picks up any new edition from the public Kit page, generates its article page,
+# adds it to the Learning Center, commits, and deploys.
+#
+# Runs every Thursday at 14:00 UTC (9am ET / 8am CT). Adjust the cron below to
+# change the day or time. Also runnable on demand from the Actions tab.
+on:
+  schedule:
+    - cron: '0 14 * * 4'
+  workflow_dispatch:
+
+concurrency:
+  group: alpha-layer-publish
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Pull new editions and rebuild the Learning Center
+        run: |
+          node build-alpha-layer.js
+          node build-learning-center.js
+
+      - name: Check for changes
+        id: diff
+        run: |
+          if git diff --quiet && git diff --quiet --cached && [ -z "$(git status --porcelain)" ]; then
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+            echo "No new editions."
+          else
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+            git status --short
+          fi
+
+      - name: Commit
+        if: steps.diff.outputs.changed == 'true'
+        run: |
+          git config user.name  "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -m "Publish new Alpha Layer edition(s) to the Learning Center"
+          git push
+
+      - name: Deploy to Cloudflare
+        if: steps.diff.outputs.changed == 'true'
+        uses: cloudflare/wrangler-action@v3
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          command: deploy

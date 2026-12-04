@@ -56,17 +56,18 @@ const html = `<!DOCTYPE html>
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Learning Center — infoFluency | Articles, Guides & Case Studies for PE Firms</title>
-  <meta name="description" content="Practical intelligence for PE firms and portfolio companies navigating data, reporting, and operations. Articles, guides, and case studies on post-acquisition analytics, board reporting, and KPI automation.">
-  <meta property="og:title" content="infoFluency Learning Center — Resources for PE Data & Reporting">
-  <meta property="og:description" content="Articles, guides, and case studies for PE firms and portfolio companies on data foundations, KPI tracking, and operational reporting.">
+  <title>Learning Center, infoFluency | Articles, Guides & Case Studies for Companies & Investors</title>
+  <meta name="description" content="Practical intelligence for companies and investors navigating data, reporting, and operations. Articles, guides, and case studies on post-acquisition analytics, board reporting, and KPI automation.">
+  <meta property="og:title" content="infoFluency Learning Center, Resources for Companies & Investors">
+  <meta property="og:description" content="Articles, guides, and case studies for companies and investors on data foundations, KPI tracking, and operational reporting.">
   <meta property="og:type" content="website">
   <meta property="og:image" content="assets/logo-icon.png">
   <link rel="icon" type="image/png" href="assets/logo-icon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/style.css?v=3">
+  <script defer src='https://data.processwebsitedata.com/cscripts/St0oemfOud-5a7bf643.js'></script>
   <style>
     /* Learning Center Specific Styles */
 
@@ -448,8 +449,23 @@ const html = `<!DOCTYPE html>
       </button>
       <div class="nav-links">
         <a href="index.html" class="nav-link">Home</a>
-        <a href="how-we-work.html" class="nav-link">How We Work</a>
+        <div class="nav-dropdown">
+          <button type="button" class="nav-dropdown-toggle" aria-haspopup="true" aria-expanded="false">Companies &amp; Investors <span class="caret">▾</span></button>
+          <div class="nav-dropdown-menu">
+            <a href="buy-side.html">Investors</a>
+            <a href="sell-side.html">Companies</a>
+          </div>
+        </div>
+        <div class="nav-dropdown">
+          <button type="button" class="nav-dropdown-toggle" aria-haspopup="true" aria-expanded="false">By Industry <span class="caret">▾</span></button>
+          <div class="nav-dropdown-menu">
+            <a href="manufacturing.html">Manufacturing</a>
+            <a href="distribution.html">Distribution</a>
+            <a href="aerospace.html">Aerospace</a>
+          </div>
+        </div>
         <a href="why-infofluency.html" class="nav-link">Why infoFluency</a>
+        <a href="how-we-work.html" class="nav-link">How We Work</a>
         <a href="learning-center.html" class="nav-link active">Learning Center</a>
         <a href="https://calendly.com/alyssamcginn/intro-and-demo" class="nav-cta">Book a Discovery Call <span class="arrow">→</span></a>
       </div>
@@ -464,7 +480,7 @@ const html = `<!DOCTYPE html>
       <div class="container text-center">
         <span class="section-tag fade-in">infoFluency</span>
         <h1 class="fade-in">The Learning Center</h1>
-        <p class="hero-desc fade-in">Practical intelligence for PE firms and portfolio companies navigating data, reporting, and operations.</p>
+        <p class="hero-desc fade-in">Practical intelligence for companies and investors navigating data, reporting, and operations.</p>
       </div>
     </section>
 
@@ -500,6 +516,7 @@ const html = `<!DOCTYPE html>
           <!-- Filter Pills -->
           <div class="filter-row" role="group" aria-label="Filter articles by category">
             <button class="filter-pill" data-filter="all" aria-pressed="true">All</button>
+            <button class="filter-pill" data-filter="alpha-layer" aria-pressed="false">The Alpha Layer</button>
             <button class="filter-pill" data-filter="post-acquisition" aria-pressed="false">Post-Acquisition</button>
             <button class="filter-pill" data-filter="board-reporting" aria-pressed="false">Board Reporting</button>
             <button class="filter-pill" data-filter="kpi-tracking" aria-pressed="false">KPI Tracking</button>
@@ -563,28 +580,30 @@ ${generateCaseStudyCards(content.caseStudies)}
       <div class="footer-grid">
         <div class="footer-brand">
           <img src="assets/logo-white.png" alt="infoFluency">
-          <p>Investment-centric data solutions. Automated scorecards, portfolio intelligence, and KPI visibility for PE firms and their portfolio companies.</p>
+          <p>Data infrastructure, BI automation, and AI readiness for manufacturing, distribution, and aerospace companies and their capital providers.</p>
         </div>
         <div>
-          <h4>Pages</h4>
+          <h4>Companies &amp; Investors</h4>
           <div class="footer-links">
-            <a href="index.html">Home</a>
-            <a href="how-we-work.html">How We Work</a>
+            <a href="buy-side.html">Investors</a>
+            <a href="sell-side.html">Companies</a>
+          </div>
+        </div>
+        <div>
+          <h4>By Industry</h4>
+          <div class="footer-links">
+            <a href="manufacturing.html">Manufacturing</a>
+            <a href="distribution.html">Distribution</a>
+            <a href="aerospace.html">Aerospace</a>
+          </div>
+        </div>
+        <div>
+          <h4>infoFluency</h4>
+          <div class="footer-links">
             <a href="why-infofluency.html">Why infoFluency</a>
+            <a href="how-we-work.html">How We Work</a>
+            <a href="/assessment">Data + AI Blueprint</a>
             <a href="learning-center.html">Learning Center</a>
-          </div>
-        </div>
-        <div>
-          <h4>Contact</h4>
-          <div class="footer-links">
-            <a href="mailto:alyssamcginn@infofluency.net">alyssamcginn@infofluency.net</a>
-            <a href="https://calendly.com/alyssamcginn/intro-and-demo">Book a Discovery Call</a>
-          </div>
-        </div>
-        <div>
-          <h4>Connect</h4>
-          <div class="footer-links">
-            <a href="https://www.linkedin.com/company/infofluency/" target="_blank" rel="noopener">LinkedIn</a>
           </div>
         </div>
       </div>
@@ -704,6 +723,18 @@ ${generateCaseStudyCards(content.caseStudies)}
       // Initialize filters for both panels
       setupFilters('panel-articles', 'articles-grid', 'articles-empty');
       setupFilters('panel-cases', 'cases-grid', 'cases-empty');
+
+      // --- Deep-link: open a tab from the URL hash (e.g. #case-studies) ---
+      function activateTabFromHash() {
+        var map = { 'case-studies': 'tab-cases', 'cases': 'tab-cases', 'articles': 'tab-articles' };
+        var id = map[(window.location.hash || '').replace('#', '')];
+        if (id) {
+          var btn = document.getElementById(id);
+          if (btn) btn.click();
+        }
+      }
+      activateTabFromHash();
+      window.addEventListener('hashchange', activateTabFromHash);
 
     })();
   </script>

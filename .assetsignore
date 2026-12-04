@@ -9,3 +9,9 @@ wrangler.jsonc
 .assetsignore
 build-learning-center.js
 *.md
+build-alpha-layer.js
+.github
+.github/**
+content
+content/**
+_preview-*.html
